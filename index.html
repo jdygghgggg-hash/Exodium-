@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exodium DLC — клиент для Minecraft 1.21.4</title>
+<meta name="claude:search" content="Сайт загрузки Exodium DLC, бесплатного Fabric-клиента для Minecraft 1.21.4. Кнопка скачивания, список модулей, инструкция по установке. Тёмный сумеречный дизайн с интерактивным меню модулей.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#120f2b;--bg2:#1b1740;--ink:#f3efff;--mute:#a49fcb;--line:#2e2862;--a:#ff6b9a;--b:#ffb36b;--on:#7cf0c8;--card:#1d1946}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#120f2b}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#3b2a7a55,transparent),var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:900 20px Unbounded,sans-serif;letter-spacing:.02em}.logo i{font-style:normal;color:var(--a)}
+nav a{color:var(--mute);text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 72px}
+h1{font:900 clamp(44px,9vw,92px)/.95 Unbounded,sans-serif;margin:0 0 20px;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 20%,var(--b) 60%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:18px;max-width:30em;margin:0 0 28px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:700 17px Unbounded,sans-serif;color:#2a0f24;background:linear-gradient(100deg,var(--b),var(--a));padding:18px 30px;border-radius:16px;box-shadow:0 10px 40px #ff6b9a55;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn:focus-visible,.chip:focus-visible,.row:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.meta{margin-top:14px;color:var(--mute);font-size:14px}
+#msg{margin-top:10px;font-size:14px;min-height:1.4em;color:var(--on)}
+.gui{background:#0e0b24cc;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 30px 80px #0008;backdrop-filter:blur(8px)}
+.gui h3{margin:2px 6px 10px;font:700 13px Unbounded,sans-serif;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;color:var(--ink);font:500 15px Manrope,sans-serif;padding:11px 12px;border-radius:10px;cursor:pointer;text-align:left}
+.row:hover{background:#ffffff0d}
+.sw{width:38px;height:22px;border-radius:99px;background:#3a3470;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.row[aria-pressed=true] .sw{background:var(--on)}.row[aria-pressed=true] .sw::after{transform:translateX(16px)}
+.gui p{margin:10px 8px 2px;font-size:12px;color:var(--mute)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(26px,5vw,38px)/1.15 Unbounded,sans-serif;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:none;color:var(--mute);padding:9px 16px;border-radius:99px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#1b1740;border-color:var(--ink)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.m{background:var(--card);border-radius:14px;padding:16px}.m b{display:block;font-family:Unbounded,sans-serif;font-size:14px;margin-bottom:4px}.m span{color:var(--mute);font-size:14px}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--card);padding:18px;border-radius:14px}
+ol li::before{content:counter(s);font:900 22px Unbounded,sans-serif;color:var(--a)}
+ol li b{display:block}ol li span{color:var(--mute)}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.req div{border:1px solid var(--line);border-radius:14px;padding:16px}.req b{display:block;font-family:Unbounded,sans-serif;font-size:20px}.req span{color:var(--mute);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--mute);margin:8px 0 0}
+footer{padding:36px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:24px}nav a{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><div class="logo">EXODIUM<i> DLC</i></div><div><a href="#modules">Модули</a><a href="#install">Установка</a><a href="#faq">Вопросы</a></div></nav>
+<header class="hero">
+<div>
+<h1>Exodium DLC</h1>
+<p class="lead">Бесплатный клиент для Minecraft 1.21.4 на Fabric. Больше 60 модулей, своё меню и аккуратный интерфейс.</p>
+<a class="btn" href="Exodium-DLC-1.0.0.zip" download>Скачать Exodium DLC</a>
+<div class="meta">Версия 1.0.0 · 1,1 МБ · бесплатно</div>
+
+</div>
+<div class="gui" aria-label="Пример меню клиента">
+<h3>Меню клиента: попробуйте</h3>
+<div id="demo"></div>
+<p>В игре меню открывается кнопкой, которую вы назначите в настройках.</p>
+</div>
+</header>
+
+<section id="modules">
+<h2>Что внутри</h2>
+<div class="chips" id="chips"></div>
+<div class="mods" id="mods"></div>
+</section>
+
+<section id="install">
+<h2>Как установить</h2>
+<ol>
+<li><div><b>Fabric Loader</b><span>Установите Fabric Loader 0.16 или новее для Minecraft 1.21.4.</span></div></li>
+<li><div><b>Fabric API</b><span>Скачайте Fabric API и положите в папку mods.</span></div></li>
+<li><div><b>Exodium DLC</b><span>Распакуйте скачанный архив и положите файл .jar из него в папку mods.</span></div></li>
+<li><div><b>Запуск</b><span>Выберите профиль Fabric 1.21.4 в лаунчере и нажмите «Играть».</span></div></li>
+</ol>
+</section>
+
+<section>
+<h2>Требования</h2>
+<div class="req">
+<div><b>1.21.4</b><span>версия Minecraft</span></div>
+<div><b>Fabric 0.16+</b><span>загрузчик модов</span></div>
+<div><b>Java 21+</b><span>среда запуска</span></div>
+<div><b>Fabric API</b><span>отдельный мод</span></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>Частые вопросы</h2>
+<details><summary>Почему скачивается .zip, а не .jar?</summary><p>Браузеры часто блокируют файлы .jar. Файл .jar лежит внутри архива: распакуйте его и положите в папку mods.</p></details>
+<details><summary>Клиент не запускается</summary><p>Проверьте, что стоят Java 21, Fabric Loader 0.16+ и Fabric API, а версия игры именно 1.21.4.</p></details>
+<details><summary>На каких серверах можно играть?</summary><p>Многие серверы запрещают сторонние клиенты и модули. Читайте правила сервера до входа.</p></details>
+</section>
+<footer>Exodium DLC — не аффилирован с Mojang и Microsoft. Minecraft — торговая марка Mojang Studios.</footer>
+</div>
+
+<script>
+const MODS={Бой:[["KillAura","Автоматически бьёт цели рядом"],["AimAssist","Плавно доводит прицел"],["AutoCrystal","Ставит и взрывает кристаллы"],["AutoTotem","Держит тотем в руке"],["AutoClicker","Автокликер"],["Criticals","Критические удары"]],
+Визуал:[["ESP","Подсветка игроков и объектов"],["Chams","Цветные модели через стены"],["NameTags","Крупные ники над игроками"],["FullBright","Максимальная яркость"],["CustomSky","Своё небо"],["JumpCircles","Круги при прыжке"],["HitParticles","Частицы при ударе"],["ChinaHat","Шляпа на голове"]],
+Утилиты:[["AutoSprint","Всегда бежите"],["AutoArmor","Сам надевает броню"],["ChestSteal","Быстро забирает из сундуков"],["FastPlace","Быстрая установка блоков"],["AntiAFK","Не кикает за простой"],["AutoReconnect","Переподключение"]],
+Интерфейс:[["HUD","Информация на экране"],["ArmorHud","Прочность брони"],["Minimap","Миникарта"],["Crosshair","Свой прицел"],["BlockOverlay","Контур блока"],["BreakProgress","Прогресс ломания"]]};
+const demo=document.getElementById("demo");
+["FullBright","AutoSprint","ArmorHud","JumpCircles","Minimap"].forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="row";b.setAttribute("aria-pressed",i<2?"true":"false");b.innerHTML='<span></span><i class="sw"></i>';b.firstChild.textContent=n;b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");demo.appendChild(b)});
+const chips=document.getElementById("chips"),mods=document.getElementById("mods");
+function show(c){[...chips.children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===c));mods.replaceChildren(...MODS[c].map(([n,d])=>{const e=document.createElement("div");e.className="m";const b=document.createElement("b");b.textContent=n;const s=document.createElement("span");s.textContent=d;e.append(b,s);return e}))}
+Object.keys(MODS).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.onclick=()=>show(c);chips.appendChild(b)});show("Бой");
+</script>
+</body>
+</html>
